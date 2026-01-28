@@ -1,5 +1,6 @@
 package com.reto.ms_tecnologia.adapters_out.r2dbc;
 
+import com.reto.ms_tecnologia.adapters_out.r2dbc.mapper.TecnologiaPersistenceMapper;
 import com.reto.ms_tecnologia.adapters_out.r2dbc.repository.TecnologiaR2dbcRepository;
 import com.reto.ms_tecnologia.application.ports.out.RepositorioTecnologiaPort;
 import com.reto.ms_tecnologia.domain.model.Tecnologia;
@@ -16,17 +17,20 @@ public class RepositorioTecnologiaR2dbcAdapter implements RepositorioTecnologiaP
 
     @Override
     public Mono<Tecnologia> save(Tecnologia tecnologia) {
-        return Mono.error(new UnsupportedOperationException("Not implemented"));
+        return tecnologiaR2dbcRepository.save(TecnologiaPersistenceMapper.toEntity(tecnologia))
+                .map(TecnologiaPersistenceMapper::toDomain);
     }
 
     @Override
     public Mono<Tecnologia> findById(Long id) {
-        return Mono.error(new UnsupportedOperationException("Not implemented"));
+        return tecnologiaR2dbcRepository.findById(id)
+                .map(TecnologiaPersistenceMapper::toDomain);
     }
 
     @Override
     public Flux<Tecnologia> findAll() {
-        return Flux.error(new UnsupportedOperationException("Not implemented"));
+        return tecnologiaR2dbcRepository.findAll()
+                .map(TecnologiaPersistenceMapper::toDomain);
     }
 
     @Override

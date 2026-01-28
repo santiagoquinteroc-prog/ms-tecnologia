@@ -18,7 +18,7 @@ public class TecnologiaRouter {
     @Bean
     public RouterFunction<ServerResponse> tecnologiaRoutes(TecnologiaHandler handler) {
         return RouterFunctions
-                .nest(path("/api/tecnologias"),
+                .nest(path("/tecnologias"),
                         RouterFunctions.route(POST("").and(accept(MediaType.APPLICATION_JSON)), handler::create)
                                 .andRoute(GET("/{id}"), handler::getById)
                                 .andRoute(GET(""), handler::list)
