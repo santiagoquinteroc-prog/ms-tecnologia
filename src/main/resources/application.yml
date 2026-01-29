@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: ms-tecnologia
+  r2dbc:
+    url: r2dbc:mysql://localhost:3307/tecnologia_db
+    username: app
+    password: app
+  sql:
+    init:
+      mode: never
+
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+
